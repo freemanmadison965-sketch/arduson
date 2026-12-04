@@ -16,8 +16,8 @@ a { text-decoration: none; }
 .button-outline:hover { background: #f4f7fa; }
 .eyebrow { color: #d6752a; font-size: 11px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
 .section-title { margin-top: 7px; color: #10263f; font-size: clamp(26px, 3vw, 36px); font-weight: 900; letter-spacing: -.03em; line-height: 1.15; }
-.category-card { display: flex; min-height: 88px; align-items: center; gap: 15px; border: 1px solid #e8edf2; border-radius: 13px; background: white; padding: 16px; transition: border-color .15s ease, transform .15s ease; }
-.category-card:hover { transform: translateY(-2px); border-color: #e5863b; }
+.category-card { display: flex; min-height: 88px; align-items: center; gap: 15px; border: 1px solid #22d3ee; border-radius: 13px; background: white; padding: 16px; transition: border-color .15s ease, transform .15s ease; }
+.category-card:hover { transform: translateY(-2px); border-color: #0891b2; }
 .job-card { display: flex; align-items: flex-start; gap: 16px; border: 1px solid #e9edf1; border-radius: 13px; padding: 20px; transition: box-shadow .15s ease, border-color .15s ease; }
 .job-card:hover { border-color: #f0bf99; box-shadow: 0 8px 26px rgba(16, 38, 63, .07); }
 .field { width: 100%; min-height: 43px; border: 1px solid #dfe5eb; border-radius: 8px; background: white; padding: 10px 12px; color: #263648; outline: none; }
