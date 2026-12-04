@@ -215,7 +215,7 @@ function AuthForm({ mode, setUser, fail, notify }) {
       }
     } catch (error) { fail(getErrorMessage(error)); }
   }
-  return <main className="page-wrap flex min-h-[70vh] items-center justify-center py-12"><form onSubmit={submit} className="w-full max-w-md rounded-2xl border border-slate-100 bg-white p-8 shadow-lg">
+  return <main className="page-wrap flex min-h-[70vh] items-center justify-center py-12"><form onSubmit={submit} className={`w-full max-w-md rounded-2xl border ${register ? "border-slate-100" : "border-cyan-400"} bg-white p-8 shadow-lg`}>
     <p className="eyebrow">{register ? "Start your next chapter" : "Welcome back"}</p><h1 className="mt-1 text-3xl font-black text-navy">{register ? "Create your account" : "Sign in"}</h1><p className="mt-2 text-sm text-slate-500">{register ? "Join a community building the future of work." : "Continue to your JobConnect Africa dashboard."}</p>
     {register && <><div className="mt-6 grid grid-cols-2 rounded-lg bg-mist p-1">{["seeker","employer"].map((value) => <button type="button" onClick={() => setRole(value)} key={value} className={`rounded-md py-2 text-sm font-bold capitalize ${role === value ? "bg-white text-navy shadow-sm" : "text-slate-500"}`}>{value === "seeker" ? "Job seeker" : "Employer"}</button>)}</div><label className="form-label">Full name<input name="fullName" required className="field" autoComplete="name" /></label>{role === "employer" && <label className="form-label">Organization name<input name="organizationName" required className="field" /></label>}</>}
     <label className="form-label">Email address<input name="email" required type="email" className="field" autoComplete="email" /></label>
