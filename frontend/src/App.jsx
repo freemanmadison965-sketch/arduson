@@ -326,13 +326,15 @@ function Overview({ user, applications, incoming, stats, organizations, organiza
 
 function OrganizationSettings({ organization, setOrganization, fail, notify }) {
   const [uploading, setUploading] = useState(false);
+  const [saved, setSaved] = useState(false);
   async function save(event) {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(event.currentTarget));
+    setSaved(false);
     try {
       const { data } = await api.put("/organizations/me", values);
       setOrganization((current) => ({ ...current, ...data.organization }));
-      notify("Organization profile saved.");
+      setSaved(true);
     } catch (error) { fail(getErrorMessage(error)); }
   }
   async function uploadDocument(event) {
@@ -352,7 +354,7 @@ function OrganizationSettings({ organization, setOrganization, fail, notify }) {
   return <div className="rounded-xl border border-slate-100 p-6">
     <h2 className="text-xl font-extrabold text-navy">Organization profile & verification</h2>
     <p className="mt-1 text-sm text-slate-500">Keep your organization details current and submit a registration document for review.</p>
-    <form onSubmit={save} className="mt-4 grid gap-1 sm:grid-cols-2">
+    <form onSubmit={save} onChange={() => setSaved(false)} className="mt-4 grid gap-1 sm:grid-cols-2">
       {[
         ["name", "Organization name"], ["email", "Contact email"], ["phone", "Phone"],
         ["website", "Website"], ["country", "Country"], ["city", "City"]
@@ -360,6 +362,7 @@ function OrganizationSettings({ organization, setOrganization, fail, notify }) {
       <label className="form-label sm:col-span-2">Description<textarea className="field min-h-24" name="description" defaultValue={organization?.description || ""} /></label>
       <div className="mt-4 sm:col-span-2"><button className="button">Save profile</button></div>
     </form>
+    {saved && <p role="status" className="mt-3 text-sm font-semibold text-green-700">Organization profile saved.</p>}
     <div className="mt-8 border-t border-slate-100 pt-6">
       <h3 className="font-extrabold text-navy">Verification documents</h3>
       <label className="form-label max-w-lg">Upload a PDF or image<input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={uploadDocument} className="field file:mr-2 file:border-0 file:bg-white file:px-2 file:py-1 file:font-bold" /></label>
