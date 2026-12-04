@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Route, Routes, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowRight, BriefcaseBusiness, Building2, CheckCircle2, ChevronRight, Globe2, MapPin, Search, ShieldCheck, Users, X } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Building2, CheckCircle2, ChevronRight, DollarSign, Globe2, MapPin, Search, ShieldCheck, Users, X } from "lucide-react";
 import { api, getErrorMessage } from "./api.js";
 
 const categories = ["Technology", "Healthcare", "Education", "Finance", "Engineering", "NGO & Development"];
@@ -107,7 +107,7 @@ function Home() {
     <section className="bg-mist py-16" id="categories">
       <div className="page-wrap">
         <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">Explore opportunities</p><h2 className="section-title">Find your place to grow</h2></div><Link to="/jobs" className="inline-flex items-center gap-2 font-bold text-accent">Browse all jobs <ArrowRight size={17} /></Link></div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{categories.map((category, index) => <Link key={category} to={`/jobs?category=${encodeURIComponent(category)}`} className="category-card"><span className="rounded-xl bg-orange-50 p-3 text-accent"><BriefcaseBusiness size={21} /></span><div className="flex-1"><h3 className="font-bold text-navy">{category}</h3><p className="mt-1 text-sm text-slate-500">{["People-first work","Make an impact","Build what's next"][index % 3]}</p></div><ChevronRight size={18} className="text-slate-400" /></Link>)}</div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{categories.map((category, index) => <Link key={category} to={`/jobs?category=${encodeURIComponent(category)}`} className="category-card"><span className="rounded-xl bg-orange-50 p-3 text-accent">{category === "Finance" ? <DollarSign size={21} /> : <BriefcaseBusiness size={21} />}</span><div className="flex-1"><h3 className="font-bold text-navy">{category}</h3><p className="mt-1 text-sm text-slate-500">{["People-first work","Make an impact","Build what's next"][index % 3]}</p></div><ChevronRight size={18} className="text-slate-400" /></Link>)}</div>
       </div>
     </section>
     <section id="organizations" className="page-wrap grid gap-10 py-16 md:grid-cols-2 md:items-center">
