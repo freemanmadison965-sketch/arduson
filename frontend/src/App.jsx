@@ -304,7 +304,7 @@ function Dashboard({ user, fail, notify }) {
         {loading ? <p className="py-8 text-slate-500">Loading your workspace...</p> :
           tab === "overview" ? <Overview user={user} applications={applications} incoming={incoming} stats={stats} organizations={organizations} organization={organization} /> :
           tab === "organization profile" ? <OrganizationSettings organization={organization} setOrganization={setOrganization} fail={fail} notify={notify} /> :
-          tab === "post a job" ? <JobForm categories={categoriesList} fail={fail} notify={notify} /> :
+          tab === "post a job" ? <JobForm fail={fail} /> :
           tab === "applications" ? <ApplicationList items={applications} /> :
           tab === "applicants" ? <ApplicantList items={incoming} onStatus={updateStatus} /> :
           tab === "jobs" ? <ModerationList type="jobs" items={pendingJobs} onModerate={moderate} /> :
@@ -393,16 +393,18 @@ function NotificationList({ items, onRead }) {
   return <div className="space-y-3">{items.map((item) => <div key={item.id} className={`rounded-xl border p-5 ${item.is_read ? "border-slate-100" : "border-orange-200 bg-orange-50/50"}`}><div className="flex justify-between gap-4"><div><h3 className="font-bold text-navy">{item.title}</h3><p className="mt-1 text-sm text-slate-600">{item.message}</p><p className="mt-2 text-xs text-slate-400">{new Date(item.created_at).toLocaleString()}</p></div>{!item.is_read && <button className="text-xs font-bold text-accent" onClick={() => onRead(item.id)}>Mark read</button>}</div></div>)}</div>;
 }
 
-function JobForm({ fail, notify }) {
+function JobForm({ fail }) {
+  const [submittedMessage, setSubmittedMessage] = useState("");
   async function submit(event) {
     event.preventDefault();
     const formElement = event.currentTarget;
     const form = Object.fromEntries(new FormData(formElement));
     const body = { ...form, vacancies: Number(form.vacancies || 1), deadline: form.deadline, skills: form.skills ? form.skills.split(",").map((skill) => skill.trim()).filter(Boolean) : [] };
-    try { const { data } = await api.post("/jobs", body); notify(data.message); formElement.reset(); }
+    setSubmittedMessage("");
+    try { const { data } = await api.post("/jobs", body); formElement.reset(); setSubmittedMessage(data.message); }
     catch (error) { fail(getErrorMessage(error)); }
   }
-  return <form onSubmit={submit} className="rounded-xl border border-slate-100 p-6"><h2 className="text-xl font-extrabold text-navy">Submit a job for review</h2><p className="mt-1 text-sm text-slate-500">Your vacancy will become public after approval and organization verification.</p><div className="mt-5 grid gap-4 sm:grid-cols-2">
+  return <div><form onSubmit={submit} onChange={() => setSubmittedMessage("")} className="rounded-xl border border-slate-100 p-6"><h2 className="text-xl font-extrabold text-navy">Submit a job for review</h2><p className="mt-1 text-sm text-slate-500">Your vacancy will become public after approval and organization verification.</p><div className="mt-5 grid gap-4 sm:grid-cols-2">
     <FormField name="title" label="Job title" required /><FormField name="country" label="Country" required /><FormField name="location" label="City or location" required />
     <label className="form-label">Employment type<select name="employmentType" className="field">{["full-time","part-time","contract","internship","temporary","volunteer","freelance"].map((type) => <option key={type} value={type}>{type.replace("-", " ")}</option>)}</select></label>
     <label className="form-label">Workplace<select name="workplace" className="field"><option value="on-site">On-site</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option></select></label><FormField name="deadline" label="Application deadline" type="date" required />
@@ -410,7 +412,8 @@ function JobForm({ fail, notify }) {
     <label className="form-label sm:col-span-2">Job description<textarea className="field min-h-32" name="description" minLength={30} required /></label>
     <label className="form-label sm:col-span-2">Responsibilities<textarea className="field min-h-24" name="responsibilities" /></label>
     <label className="form-label sm:col-span-2">Qualifications<textarea className="field min-h-24" name="qualifications" /></label>
-  </div><button className="button mt-5">Submit for approval <ArrowRight size={16}/></button></form>;
+  </div><button className="button mt-5">Submit for approval <ArrowRight size={16}/></button></form>
+  {submittedMessage && <p role="status" className="mt-3 text-sm font-semibold text-green-700">{submittedMessage}</p>}</div>;
 }
 
 function FormField({ name, label, type = "text", required = false, defaultValue }) {
