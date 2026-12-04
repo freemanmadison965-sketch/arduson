@@ -113,7 +113,7 @@ function Home() {
       <div><p className="eyebrow">For organizations</p><h2 className="section-title">Meet the people who will shape your future.</h2><p className="mt-4 leading-7 text-slate-500">Reach a diverse community of skilled professionals. Verified organizations can publish roles, review applications and manage their recruitment pipeline in one place.</p><Link to="/register" className="button mt-6 inline-flex">Create an employer account <ArrowRight size={17} /></Link></div>
       <div className="rounded-2xl bg-navy p-8 text-white"><Building2 size={32} className="text-orange-300" /><h3 className="mt-5 text-2xl font-extrabold">Better hiring starts with a connection.</h3><p className="mt-3 leading-7 text-blue-100">Set up your organization profile and submit it for verification to unlock job posting.</p></div>
     </section>
-    <section id="about" className="bg-orange-50 py-10"><div className="page-wrap flex flex-wrap items-center justify-between gap-5"><div><p className="eyebrow">Our mission</p><h2 className="text-2xl font-extrabold text-navy">Opportunity should travel further.</h2></div><p className="max-w-xl leading-7 text-slate-600">JobConnect Africa brings employers and job seekers together through a trusted, accessible recruitment experience.</p></div></section>
+    <section id="about" className="bg-cyan-50 py-10"><div className="page-wrap flex flex-wrap items-center justify-between gap-5"><div><p className="eyebrow !text-cyan-700">Our mission</p><h2 className="text-2xl font-extrabold text-navy">Opportunity should travel further.</h2></div><p className="max-w-xl leading-7 text-slate-600">JobConnect Africa brings employers and job seekers together through a trusted, accessible recruitment experience.</p></div></section>
   </>;
 }
 
