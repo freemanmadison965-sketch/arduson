@@ -58,8 +58,7 @@ function App() {
         <Route path="/login" element={<AuthForm mode="login" setUser={setUser} fail={fail} notify={notify} />} />
         <Route path="/register" element={<AuthForm mode="register" setUser={setUser} fail={fail} notify={notify} />} />
         <Route path="/forgot-password" element={<ForgotPassword fail={fail} notify={notify} />} />
-        <Route path="/verify-email" element={<TokenAction action="verify-email" title="Verify your email" fail={fail} notify={notify} />} />
-        <Route path="/reset-password" element={<TokenAction action="reset-password" title="Choose a new password" fail={fail} notify={notify} />} />
+        <Route path="/reset-password" element={<TokenAction title="Choose a new password" fail={fail} notify={notify} />} />
         <Route path="/dashboard" element={<Dashboard user={user} fail={fail} notify={notify} />} />
         <Route path="*" element={<main className="page-wrap py-24 text-center"><h1 className="text-3xl font-extrabold">Page not found</h1><Link className="mt-4 inline-block text-accent" to="/">Return home</Link></main>} />
       </Routes>
@@ -233,24 +232,18 @@ function ForgotPassword({ fail, notify }) {
     try { const { data } = await api.post("/auth/forgot-password", { email: new FormData(event.currentTarget).get("email") }); notify(data.message); }
     catch (error) { fail(getErrorMessage(error)); }
   }
-  return <main className="page-wrap flex min-h-[65vh] items-center justify-center py-12"><form onSubmit={submit} className="w-full max-w-md rounded-2xl border p-8"><h1 className="text-2xl font-extrabold text-navy">Reset your password</h1><p className="mt-2 text-sm text-slate-500">We'll send a reset link if the account is registered.</p><label className="form-label">Email address<input className="field" name="email" type="email" required /></label><button className="button mt-5 w-full justify-center">Send reset link</button></form></main>;
+  return <main className="page-wrap flex min-h-[65vh] items-center justify-center py-12"><form onSubmit={submit} className="w-full max-w-md rounded-2xl border p-8"><h1 className="text-2xl font-extrabold text-navy">Reset your password</h1><p className="mt-2 text-sm text-slate-500">Password reset by email is available when email delivery is configured.</p><label className="form-label">Email address<input className="field" name="email" type="email" required /></label><button className="button mt-5 w-full justify-center">Send reset link</button></form></main>;
 }
 
-function TokenAction({ action, title, fail, notify }) {
+function TokenAction({ title, fail, notify }) {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const token = params.get("token");
-  useEffect(() => {
-    if (action !== "verify-email") return;
-    if (!token) { fail("Verification token is missing."); return; }
-    api.post("/auth/verify-email", { token }).then(({ data }) => { notify(data.message); navigate("/login"); }).catch((error) => fail(getErrorMessage(error)));
-  }, []);
   async function reset(event) {
     event.preventDefault();
     try { const { data } = await api.post("/auth/reset-password", { token, password: new FormData(event.currentTarget).get("password") }); notify(data.message); navigate("/login"); }
     catch (error) { fail(getErrorMessage(error)); }
   }
-  if (action === "verify-email") return <main className="page-wrap min-h-[55vh] py-20 text-center"><h1 className="text-2xl font-bold">{title}</h1><p className="mt-3 text-slate-500">Confirming your email address...</p></main>;
   return <main className="page-wrap flex min-h-[65vh] items-center justify-center py-12"><form onSubmit={reset} className="w-full max-w-md rounded-2xl border p-8"><h1 className="text-2xl font-extrabold text-navy">{title}</h1><label className="form-label">New password<input className="field" name="password" type="password" minLength={10} required /></label><button className="button mt-5 w-full justify-center">Update password</button></form></main>;
 }
 

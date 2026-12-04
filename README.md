@@ -1,6 +1,6 @@
 # JobConnect Africa
 
-A recruitment platform starter with a responsive React/Vite client, Express REST API, and PostgreSQL database. The current version supports seeker and employer registration, email verification, sign-in and password resets; public job search; job applications and CV uploads; employer applicant review; notifications; administrator organization/job moderation; and deployment configuration for Vercel and Render.
+A recruitment platform starter with a responsive React/Vite client, Express REST API, and PostgreSQL database. The current version supports seeker and employer registration without email verification, sign-in and optional email-based password resets; public job search; job applications and CV uploads; employer applicant review; notifications; administrator organization/job moderation; and deployment configuration for Vercel and Render.
 
 > **Before deployment:** the GitHub repository supplied for this project was empty, and the current workspace was not a Git checkout. The project files have been created in this workspace, but have not been pushed to GitHub. Connect this folder to your repository using the commands below when ready.
 
@@ -8,7 +8,7 @@ A recruitment platform starter with a responsive React/Vite client, Express REST
 
 - Node.js 20 LTS or later and npm
 - PostgreSQL 14 or later (local install, Docker, Render, or another PostgreSQL provider)
-- SMTP credentials for real verification and password-reset email
+- SMTP credentials only if you want email-based password resets
 - Cloudinary credentials for persistent production file uploads
 
 ## Run on Windows in VS Code
@@ -61,13 +61,13 @@ A recruitment platform starter with a responsive React/Vite client, Express REST
 
 ### Email and uploaded files
 
-- In development, when SMTP is not configured, verification and reset links are printed in the backend terminal. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `MAIL_FROM` to deliver email normally.
+- Registration does not send email or require email verification. In development, password-reset links are printed in the backend terminal; in production, email-based password resets require SMTP and return an unavailable response if it is not configured.
 - Local uploads go into `backend\uploads`; this is for development only. Configure the three Cloudinary environment variables before accepting production uploads. Files are limited to 5 MB and PDF, JPG, or PNG.
 - Employer accounts need administrator verification before their approved jobs are visible publicly.
 
 ## Main API routes
 
-- `POST /api/auth/register`, `/login`, `/verify-email`, `/forgot-password`, `/reset-password`
+- `POST /api/auth/register`, `/login`, `/forgot-password`, `/reset-password`
 - `GET /api/jobs`, `GET /api/jobs/:id`, `POST /api/jobs` (employer)
 - `POST /api/applications/:jobId`, `GET /api/applications/mine` (seeker)
 - `GET /api/applications/employer`, `PATCH /api/applications/:id/status` (employer)
@@ -97,7 +97,7 @@ If Git reports that `origin` already exists, use `git remote set-url origin http
 ### Render (API and PostgreSQL)
 
 1. In Render, create a **Blueprint** from the GitHub repository. The root `render.yaml` defines the API service and PostgreSQL database.
-2. Set `FRONTEND_URL` to the deployed Vercel frontend URL. Add SMTP and Cloudinary credentials in the Render service's environment settings.
+2. Set `FRONTEND_URL` to the deployed Vercel frontend URL. Add Cloudinary credentials if production uploads are needed. SMTP is optional and only needed for email-based password resets.
 3. Set `DATABASE_URL` using the Render database's internal connection string if not already linked by the Blueprint.
 4. The Render API start command applies the idempotent schema and seed data before starting the server. Run the administrator creation command against the production database only when needed. Do not use database credentials on the frontend.
 
@@ -115,7 +115,7 @@ This is the initial functional core, not yet every feature listed in the product
 ## Production security checklist
 
 - Use strong, unique secrets and keep them only in deployment environment settings.
-- Configure SMTP and Cloudinary; do not rely on local file storage in production.
+- Configure SMTP only if email-based password resets are needed. Configure Cloudinary for production uploads; do not rely on local file storage in production.
 - Confirm production CORS origins, database SSL requirements, backups, retention, privacy policy, and terms before launch.
 - Use TLS everywhere and review access to applicant CVs; the initial CV URLs are stored by the configured storage provider and should be made private before handling sensitive real applicant data.
 - Add automated integration tests and operational monitoring before production recruitment use.

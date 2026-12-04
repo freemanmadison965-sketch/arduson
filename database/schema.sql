@@ -10,10 +10,12 @@ CREATE TABLE IF NOT EXISTS users (
   bio TEXT,
   avatar_url TEXT,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
-  email_verified BOOLEAN NOT NULL DEFAULT FALSE,
+  email_verified BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+ALTER TABLE users ALTER COLUMN email_verified SET DEFAULT TRUE;
+UPDATE users SET email_verified = TRUE WHERE email_verified = FALSE;
 CREATE INDEX IF NOT EXISTS users_role_idx ON users(role);
 
 CREATE TABLE IF NOT EXISTS organizations (
